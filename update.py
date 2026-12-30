@@ -45,7 +45,7 @@ def room(n,wall,stripe,trim,floor,line,frame):
     o+='<g class="w">'+''.join(R(*r,'#529d4f') for r in((41,62,2,16),(36,66,6,3),(43,64,7,3),(34,71,7,3),(44,70,6,3)))+'</g>'
     o+=''.join(R(*r,'#30353d') for r in((110,74,18,3),(124,60,3,16),(117,77,3,13)))
     o+='<g class="b">'+R(176,84,16,6,'#e1aa69')+R(188,81,6,5,'#e1aa69')+R(188,80,2,2,'#bb8448')+R(192,80,2,2,'#bb8448')+R(178,86,10,1,'#bb8448')+'</g><g class="t">'+R(170,86,7,2,'#bb8448')+'</g><g class="z"><path d="M196 72.5H200L196 77H200" fill="none" stroke="#9198a1" stroke-width=".8"/></g></g>'
-    o+=T(866,438,'tanishqaryan.com',10,'#fff',SANS,600,'text-anchor="end" opacity=".6"')+'</g>'
+    o+=T(866,438,'tanishqaryan.vercel.app',10,'#fff',SANS,600,'text-anchor="end" opacity=".6"')+'</g>'
     save(n,880,448,o,CSS)
 
 Q="""query($u:String!,$from:DateTime!){user(login:$u){name avatarUrl(size:40) followers{totalCount} pullRequests{totalCount}
@@ -94,7 +94,7 @@ def draw(u):
     stars=sum(r['stargazerCount'] for r in u['repositories']['nodes'])
     now_on=escape(commits[0][1]) if commits else 'something new'
     G='#66bb5f'
-    o=card(1,1,878,229)+P(36,40,'> ABOUT',3,G)+T(36,106,escape(u['name'] or USER),30,'#f4f6f8',w=700)+T(36,141,f'Java developer. Working on {now_on} right now.',17,'#d5dae0')
+    o=card(1,1,878,229)+P(36,40,'> ABOUT',3,G)+T(36,106,escape(u['name'] or USER),30,'#f4f6f8',w=700)+T(36,141,f'Full Stack Developer | Spring Boot | React | Python',17,'#d5dae0')
     o+=T(36,190,f"{u['followers']['totalCount']} followers · {u['repositories']['totalCount']} repositories · ★ {stars} stars",13,'#8b929c',MONO)
     o+=f'<image href="{u["avatar"]}" x="730" y="58" width="120" height="120" style="image-rendering:pixelated"/>';save('about',880,231,o)
     o=card(5,1,870,83)
